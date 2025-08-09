@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TO-DO LIST</title>
+    <link rel="stylesheet" href="todo.css" >
+</head>
+<body>
+<div class="container">
+    <div class="to-do">
+        <h2>TO-DO LIST <img src="icons8-to-do-list-60.png"></h2>
+        <div class="row">
+            <input type="text" id="input_box" placeholder="Add your Task">
+            <button onclick="AddTask()">Add</button>
+        </div>
+        <ul id="list-container">
+<!--            <li class="checked"> Task 1</li>-->
+<!--            <li> Task 2</li>-->
+<!--            <li> Task 3</li>-->
+        </ul>
+    </div>
+</div>
+</body>
+</html>
+<script>
+    const inputbox = document.getElementById("input_box");
+    const listcontainer = document.getElementById("list-container");
+    function AddTask() {
+        if(inputbox.value === '')
+        {
+            alert("please enter something !");
+        }
+        else
+        {
+            let li = document.createElement("li");
+            li.innerHTML = inputbox.value;
+            listcontainer.appendChild(li);
+            let span = document.createElement("span");
+            span.innerHTML = "\u00d7";
+            li.appendChild(span)
+            savedata();
+        }
+        inputbox.value = '';
+        // savedata();
+    }
+    inputbox.addEventListener("keypress", function(event){
+        if(event.key == "Enter") {
+            event.preventDefault();
+            AddTask();
+        }
+    })
+    listcontainer.addEventListener("click", function(e){
+        if(e.target.tagName == "LI")
+        {
+            e.target.classList.toggle("checked");
+            savedata();
+        }
+        else if(e.target.tagName=="SPAN"){
+            e.target.parentElement.remove();
+            savedata();
+        }
+    });
+
+    function savedata()
+    {
+        localStorage.setItem("data",listcontainer.innerHTML);
+    }
+    function showTask()
+    {
+        listcontainer.innerHTML = localStorage.getItem("data");
+    }
+    showTask()
+</script>
